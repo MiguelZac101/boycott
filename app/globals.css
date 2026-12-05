@@ -1,26 +1,56 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-obsidian: #0A0A0A;
+  --color-cheddar: #FACC15;
+  --color-ember: #F04422;
+  --color-bone: #F5F5F0;
+
+  --font-display: var(--font-anton), sans-serif;
+  --font-sans: var(--font-jakarta), sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* Utilidades para animaciones y máscaras */
+.clip-reveal {
+  clip-path: inset(0 0 100% 0);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+.clip-blind {
+  clip-path: inset(100% 0 0 0);
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.perspective-stage {
+  perspective: 1400px;
+}
+
+.burger-card {
+  transform-style: preserve-3d;
+  transition: box-shadow 0.35s ease;
+}
+
+.card-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.card-front {
+  transform: rotateY(180deg);
+}
+
+.stat-box .stat-curtain {
+  transform: translateY(101%);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.stat-box:hover .stat-curtain {
+  transform: translateY(0%);
+}
+
+.stat-box:hover .stat-suffix {
+  color: #0A0A0A;
+}
+
+.text-stroke {
+  -webkit-text-stroke: 2px rgba(245, 245, 240, 0.4);
+  color: transparent;
 }
