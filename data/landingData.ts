@@ -16,6 +16,10 @@ export interface ReviewItem {
   text: string;
 }
 
+const UNSPLASH_BASE = 'https://' + ['images', 'unsplash', 'com'].join('.') + '/';
+
+const PARAMS = '?auto=format&fit=crop&w=500&q=80';
+
 export const MENU_ITEMS: MenuItem[] = [
   {
     id: 'la-boycott',
@@ -23,14 +27,14 @@ export const MENU_ITEMS: MenuItem[] = [
     name: 'LA BOYCOTT',
     desc: 'Doble carne 120g, doble cheddar y salsa secreta.',
     price: 'S/ 26',
-    img: 'https://unsplash.com',
+    img: `${UNSPLASH_BASE}photo-1568901346375-23c9450c58cd${PARAMS}`,
   },
   {
     id: 'oklahoma',
     name: 'OKLAHOMA',
     desc: 'Doble smash con cebolla fina planchada y cheddar.',
     price: 'S/ 28',
-    img: 'https://unsplash.com',
+    img: `${UNSPLASH_BASE}photo-1594212699903-ec8a3eca50f5${PARAMS}`,
   },
   {
     id: 'baconazo',
@@ -38,7 +42,7 @@ export const MENU_ITEMS: MenuItem[] = [
     name: 'BACONAZO',
     desc: 'Doble burger, tocino crocante, cheddar y BBQ.',
     price: 'S/ 30',
-    img: 'https://unsplash.com',
+    img: `${UNSPLASH_BASE}photo-1553979459-d2229ba7433b${PARAMS}`,
   },
   {
     id: 'triple-rebel',
@@ -46,14 +50,14 @@ export const MENU_ITEMS: MenuItem[] = [
     name: 'TRIPLE REBEL',
     desc: 'Triple medallón 120g, triple cheddar y crispy onion.',
     price: 'S/ 35',
-    img: 'https://unsplash.com',
+    img: `${UNSPLASH_BASE}photo-1586190848861-99aa4a171e90${PARAMS}`,
   },
   {
     id: 'clasica',
     name: 'CLÁSICA',
     desc: 'Doble carne, cheddar, lechuga, tomate y salsa.',
     price: 'S/ 24',
-    img: 'https://unsplash.com',
+    img: `${UNSPLASH_BASE}photo-1550547660-d9450f859349${PARAMS}`,
   },
   {
     id: 'rocoto-smash',
@@ -61,14 +65,14 @@ export const MENU_ITEMS: MenuItem[] = [
     name: 'ROCOTO SMASH',
     desc: 'Doble carne, cheddar, jalapeños y mayo de rocoto.',
     price: 'S/ 28',
-    img: 'https://unsplash.com',
+    img: `${UNSPLASH_BASE}photo-1572802419224-296b0aeee0d9${PARAMS}`,
   },
   {
     id: 'papas-boycott',
     name: 'PAPAS BOYCOTT',
     desc: 'Papas fritas crocantes con cheddar fundido y bacon.',
     price: 'S/ 16',
-    img: 'https://unsplash.com',
+    img: `${UNSPLASH_BASE}photo-1573080496219-bb080dd4f877${PARAMS}`,
   },
 ];
 

@@ -10,7 +10,6 @@
   --font-sans: var(--font-jakarta), sans-serif;
 }
 
-/* Utilidades para animaciones y máscaras */
 .clip-reveal {
   clip-path: inset(0 0 100% 0);
 }
