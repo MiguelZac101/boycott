@@ -7,9 +7,13 @@ import { REVIEWS_ROW_1, REVIEWS_ROW_2, ReviewItem } from '@/data/landingData';
 
 gsap.registerPlugin(ScrollTrigger);
 
-function ReviewCard({ review }: { review: ReviewItem }) {
+function ReviewCard({ review, fullWidth = false }: { review: ReviewItem; fullWidth?: boolean }) {
   return (
-    <div className="w-80 shrink-0 rounded-2xl bg-[#121212] border border-white/10 hover:border-white/40 p-6 transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between">
+    <div
+      className={`${
+        fullWidth ? 'w-full' : 'w-80 shrink-0'
+      } rounded-2xl bg-[#121212] border border-white/10 hover:border-white/40 p-6 transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between`}
+    >
       <div>
         <div className="text-cheddar text-xs tracking-widest mb-3">★★★★★</div>
         <p className="text-sm text-bone/90 leading-relaxed">{review.text}</p>
@@ -46,26 +50,53 @@ export function ReviewsSection() {
         },
       });
 
-      gsap.to(row1Ref.current, {
-        x: -280,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top bottom',
-          end: 'bottom top',
-          scrub: 0.6,
-        },
+      const mm = gsap.matchMedia();
+
+      // ESCRITORIO (>= 768px): Carrusel doble cruzado
+      mm.add('(min-width: 768px)', () => {
+        gsap.to(row1Ref.current, {
+          x: -280,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: 0.6,
+          },
+        });
+
+        gsap.to(row2Ref.current, {
+          x: 80,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: 0.6,
+          },
+        });
       });
 
-      gsap.to(row2Ref.current, {
-        x: 80,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top bottom',
-          end: 'bottom top',
-          scrub: 0.6,
-        },
+      // MÓVIL (< 768px): Aparición vertical tarjeta por tarjeta
+      mm.add('(max-width: 767px)', () => {
+        const cards = gsap.utils.toArray<HTMLElement>('.mobile-review-card');
+        cards.forEach((card) => {
+          gsap.fromTo(
+            card,
+            { opacity: 0, y: 24 },
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.55,
+              ease: 'power2.out',
+              scrollTrigger: {
+                trigger: card,
+                start: 'top 88%',
+                once: true,
+              },
+            }
+          );
+        });
       });
     }, sectionRef);
 
@@ -76,11 +107,11 @@ export function ReviewsSection() {
     <section
       ref={sectionRef}
       id="resenas"
-      className="relative z-20 bg-obsidian py-28 overflow-hidden"
+      className="relative z-20 bg-obsidian py-24 md:py-28 overflow-hidden"
     >
       <div
         ref={headerRef}
-        className="max-w-7xl mx-auto px-6 md:px-14 mb-14 flex flex-col md:flex-row md:items-end justify-between gap-6 opacity-0 translate-y-8"
+        className="max-w-7xl mx-auto px-6 md:px-14 mb-12 md:mb-14 flex flex-col md:flex-row md:items-end justify-between gap-6 opacity-0 translate-y-8"
       >
         <div>
           <span className="block text-xs font-bold tracking-[0.25em] text-neutral-400 mb-3 uppercase">
@@ -103,7 +134,17 @@ export function ReviewsSection() {
         </div>
       </div>
 
-      <div className="space-y-6">
+      {/* VISTA MÓVIL (< 768px): Listado vertical legible */}
+      <div className="md:hidden px-6 space-y-4">
+        {REVIEWS_ROW_1.map((review) => (
+          <div key={review.id} className="mobile-review-card">
+            <ReviewCard review={review} fullWidth />
+          </div>
+        ))}
+      </div>
+
+      {/* VISTA ESCRITORIO (>= 768px): Carrusel doble cruzado */}
+      <div className="hidden md:block space-y-6">
         <div ref={row1Ref} className="flex gap-6 w-max pl-6">
           {REVIEWS_ROW_1.map((review) => (
             <ReviewCard key={review.id} review={review} />
