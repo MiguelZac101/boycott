@@ -54,13 +54,46 @@ export function VideoMaskSection() {
         ref={overlayRef}
         className="absolute inset-0 z-10 pointer-events-none origin-center"
       >
+        {/* Máscara Vertical para Móvil (< 768px) */}
+        <svg
+          viewBox="0 0 1080 1920"
+          preserveAspectRatio="xMidYMid slice"
+          className="w-full h-full md:hidden"
+        >
+          <defs>
+            <mask id="boycott-zoom-mask-mobile">
+              <rect width="1080" height="1920" fill="white" />
+              <text
+                x="540"
+                y="960"
+                textAnchor="middle"
+                dominantBaseline="central"
+                transform="rotate(-90 540 960)"
+                fontFamily="var(--font-anton), Anton, sans-serif"
+                fontSize="360"
+                letterSpacing="14"
+                fill="black"
+              >
+                BOYCOTT
+              </text>
+            </mask>
+          </defs>
+          <rect
+            width="1080"
+            height="1920"
+            fill="#0A0A0A"
+            mask="url(#boycott-zoom-mask-mobile)"
+          />
+        </svg>
+
+        {/* Máscara Horizontal para Escritorio (>= 768px) */}
         <svg
           viewBox="0 0 1920 1080"
           preserveAspectRatio="xMidYMid slice"
-          className="w-full h-full"
+          className="hidden md:block w-full h-full"
         >
           <defs>
-            <mask id="boycott-zoom-mask">
+            <mask id="boycott-zoom-mask-desktop">
               <rect width="1920" height="1080" fill="white" />
               <text
                 x="50%"
@@ -80,7 +113,7 @@ export function VideoMaskSection() {
             width="1920"
             height="1080"
             fill="#0A0A0A"
-            mask="url(#boycott-zoom-mask)"
+            mask="url(#boycott-zoom-mask-desktop)"
           />
         </svg>
       </div>
