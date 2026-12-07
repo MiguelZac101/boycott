@@ -16,24 +16,28 @@ export function HeroSection() {
   const eyebrowRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
-      // El video/imagen sube más lento que el scroll natural (~0.5x)
-      gsap.fromTo(
-        bgRef.current,
-        { yPercent: -10 },
-        {
-          yPercent: 18,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: wrapperRef.current,
-            start: 'top top',
-            end: 'bottom top',
-            scrub: true,
-          },
-        }
-      );
+        const ctx = gsap.context(() => {
+      const mm = gsap.matchMedia();
 
-      // El contenido sube más rápido (~1.4x) y empuja el menú a 20px
+      // Parallax del fondo solo en escritorio para no recortar la foto 9:16 en móvil
+      mm.add('(min-width: 768px)', () => {
+        gsap.fromTo(
+          bgRef.current,
+          { yPercent: -10 },
+          {
+            yPercent: 18,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: wrapperRef.current,
+              start: 'top top',
+              end: 'bottom top',
+              scrub: true,
+            },
+          }
+        );
+      });
+
+      // El contenido sube más rápido y empuja el menú a 20px (funciona en móvil y desktop)
       gsap.to(contentRef.current, {
         yPercent: -42,
         ease: 'none',
@@ -64,13 +68,17 @@ export function HeroSection() {
       });
     }, wrapperRef);
 
+
     return () => ctx.revert();
   }, []);
 
   return (
     <section ref={wrapperRef} className="relative h-screen w-full overflow-hidden bg-obsidian">
-      {/* Fondo Multimedia Responsivo (Imagen en móvil / Video en desktop) */}
-      <div ref={bgRef} className="absolute inset-x-0 -top-[15%] w-full h-[130%] z-0 pointer-events-none">
+      {/* Fondo Multimedia Responsivo (100% exacto en móvil / 130% con parallax en desktop) */}
+      <div
+        ref={bgRef}
+        className="absolute inset-x-0 top-0 h-full md:-top-[15%] md:h-[130%] w-full z-0 pointer-events-none"
+      >
         <ResponsiveMedia
           videoSrc="/videos/hero.mp4"
           mobileImageSrc="/images/hero-mobile.jpg"
